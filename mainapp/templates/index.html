@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Djamgo Web project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <h1 style="color: blue;text-align: center;">Employee Information System</h1>
+        <hr class="color-secondary">
+        <a href="{% url 'empreg' %}">
+          <button class="btn btn-primary">New Employee</button>
+        </a>
+        <table class="tabel table-bordered border-dark mt-4">
+          <tr class="bg-secondary">
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Delete</th>
+            <th>Edit</th>
+          </tr>
+          {% for e in emp  %}
+          <tr>
+            <td>{{e.empid}}</td>
+            <td>{{e.empname}}</td>
+            <td>{{e.department}}</td>
+            <td>{{e.salary}}</td>
+            <td><a href="{% url 'deleteemp' empid=e.empid %}"><button class="btn btn-danger btn-sm" onclick="return confirm('Aur you sure?')">Delete</button></a></td>
+            <td><a href="{% url 'editemp' empid=e.empid %}"><button class="btn btn-success btn-sm">Edit</button></a></td>
+
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
